@@ -29,11 +29,11 @@ typedef struct
 
 void hashmap_init(HashMap *map);
 
-Station *hashmap_get(HashMap *map, const char *key);
+void set(HashMap *map,const char *key, Station value);
 
-Station *hashmap_get_or_create(HashMap *map, const char *key);
+Station get(HashMap *map, const char *key);
 
-void hashmap_free(HashMap *map);
+
 
 
 

@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include "includes/hashmap.h"
+#include <string.h>
+#include <stdlib.h>
+
+
+
+static uint64_t hash(const char *key)
+{
+    uint64_t hash = 5381;
+
+    while (*key)
+    {
+        hash = ((hash << 5) + hash) + (unsigned char)*key;
+        key++;
+    }
+
+    return hash;
+}
+
+void hashmap_init(HashMap *map)
+{
+    for (int i = 0; i < SIZE; i++)
+    {
+        map->buckets[i] = NULL;
+    }
+}
+
+void set(HashMap *map,const char *key, Station value)
+{
+    // Hash key
+    uint64_t hashed_key = hash(&key);
+
+    // Search for existing Node
+    Node *current = map->buckets[hashed_key];
+
+    while(current != NULL)
+    {
+        if (strcmp(current->key, key) == 0)
+        {
+            current->value = value;
+            return;
+        }
+
+        current = current->next;
+    }
+
+    // If the Key doesn't exist
+    Node *new_node = malloc(sizeof(Node));
+
+    if (new_node == NULL)
+    {
+        perror("malloc failed");
+        exit(EXIT_FAILURE);
+    }
+
+    // Allocate memory for the key
+    new_node->key = malloc(strlen(key) + 1);
+
+
+
+
+}
