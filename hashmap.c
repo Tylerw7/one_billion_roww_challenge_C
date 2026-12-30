@@ -26,10 +26,10 @@ void hashmap_init(HashMap *map)
     }
 }
 
-void set(HashMap *map,const char *key, Station value)
+void hashmap_set(HashMap *map,const char *key, Station value)
 {
     // Hash key
-    uint64_t hashed_key = hash(&key);
+    uint64_t hashed_key = hash(key) % SIZE;
 
     // Search for existing Node
     Node *current = map->buckets[hashed_key];
@@ -58,6 +58,46 @@ void set(HashMap *map,const char *key, Station value)
     new_node->key = malloc(strlen(key) + 1);
 
 
+    if (new_node->key == NULL)
+    {
+        free(new_node);
+        perror("malloc failed");
+        exit(EXIT_FAILURE);
+    }
+
+    // Assign the key
+    strcpy(new_node->key, key);
+
+    // Assign the value
+    new_node->value = value;
+
+    // Insert at the beginning of the linked list
+    new_node->next = map->buckets[hashed_key];
+
+    map->buckets[hashed_key] = new_node;
+
+}
 
 
+
+void hashmap_print(HashMap *map)
+{
+    for (int i = 0; i < SIZE; i++)
+    {
+        Node *current = map->buckets[i];
+
+        while (current != NULL)
+        {
+            printf(
+                "%s: min=%d, max=%d, sum=%lld, count=%lld\n",
+                current->key,
+                current->value.min,
+                current->value.max,
+                (long long)current->value.sum,
+                (long long)current->value.count
+            );
+
+            current = current->next;
+        }
+    }
 }
