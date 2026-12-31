@@ -10,7 +10,7 @@ int main()
         .max = 20,
         .sum = 20,
         .count = 1,
-    };
+    }; 
 
     HashMap map;
     hashmap_init(&map);
