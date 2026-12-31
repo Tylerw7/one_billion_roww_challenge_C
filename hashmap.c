@@ -101,3 +101,22 @@ void hashmap_print(HashMap *map)
         }
     }
 }
+
+Station *hashmap_get(HashMap *map, const char *key)
+{
+    uint64_t hashed_key = hash(key) % SIZE;
+
+    Node *current = map->buckets[hashed_key];
+
+    while (current != NULL)
+    {
+        if (strcmp(current->key, key) == 0)
+        {
+            return &current->value;
+        }
+
+        current = current->next;
+    }
+
+    return NULL;
+}

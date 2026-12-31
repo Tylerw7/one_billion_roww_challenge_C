@@ -16,7 +16,14 @@ int main()
     hashmap_init(&map);
     hashmap_set(&map,"Tyler", user);
     hashmap_print(&map);
+    Station *item = hashmap_get(&map, "Tyler");
 
+    if (item != NULL) {
+    printf("Max: %d\n", item->max);
+    }
+    else {
+        printf("Key not found!\n");
+    }
 
     return 0;
 }

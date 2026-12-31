@@ -31,7 +31,7 @@ void hashmap_init(HashMap *map);
 
 void hashmap_set(HashMap *map,const char *key, Station value);
 
-Station get(HashMap *map, const char *key);
+Station *hashmap_get(HashMap *map, const char *key);
 
 void hashmap_print(HashMap *map);
 
