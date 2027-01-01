@@ -15,6 +15,8 @@ int main()
     HashMap map;
     hashmap_init(&map);
     hashmap_set(&map,"Tyler", user);
+    hashmap_set(&map, "Precious", user);
+    hashmap_set(&map, "Henry", user);
     hashmap_print(&map);
     Station *item = hashmap_get(&map, "Tyler");
 
@@ -24,6 +26,9 @@ int main()
     else {
         printf("Key not found!\n");
     }
+
+    hashmap_remove(&map, "Tyler");
+    hashmap_print(&map);
 
     return 0;
 }

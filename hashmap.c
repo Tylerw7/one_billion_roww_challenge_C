@@ -120,3 +120,35 @@ Station *hashmap_get(HashMap *map, const char *key)
 
     return NULL;
 }
+
+void hashmap_remove(HashMap *map, const char *key)
+{
+    uint64_t hashed_key = hash(key) % SIZE;
+
+    Node *current = map->buckets[hashed_key];
+    Node *previous = NULL;;
+
+    while (current != NULL)
+    {
+        if (strcmp(current->key, key) == 0) // If two strings equal
+        {
+            // remove the first node
+            if (previous == NULL)
+            {
+                map->buckets[hashed_key] = current->next;
+            }
+            else
+            {
+                previous->next = current->next;
+            }
+
+            free(current->key);
+            free(current);
+
+            return;
+        }
+
+        previous = current;
+        current = current->next;
+    }
+}
