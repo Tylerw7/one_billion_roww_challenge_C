@@ -1,0 +1,10 @@
+City: Fords , Temp: 98.5
+City: El Meghaïer , Temp: 76.0
+City: Kurman , Temp: 45.5
+City: Mosina , Temp: 47.3
+City: Manambaro , Temp: 95.1
+City: Weilmünster , Temp: -11.3
+City: Dhanupra , Temp: 15.5
+City: Stuhr , Temp: -50.5
+City: Leme , Temp: 25.7
+City: Bang Kruai , Temp: 74.0
