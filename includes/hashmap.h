@@ -33,6 +33,8 @@ void hashmap_set(HashMap *map,const char *key, Station value);
 
 Station *hashmap_get(HashMap *map, const char *key);
 
+void hashmap_remove(HashMap *map, const char *key)
+
 void hashmap_print(HashMap *map);
 
 
