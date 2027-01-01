@@ -152,3 +152,24 @@ void hashmap_remove(HashMap *map, const char *key)
         current = current->next;
     }
 }
+
+
+void hashmap_free(HashMap *map)
+{
+    for (int i = 0; i < SIZE; i++)
+    {
+        Node *current = map->buckets[i];
+
+        while (current != NULL)
+        {
+            Node *next = current->next;
+
+            free(current->key);
+            free(current);
+
+            current = next;
+        }
+
+        map->buckets[i] = NULL;
+    }
+}

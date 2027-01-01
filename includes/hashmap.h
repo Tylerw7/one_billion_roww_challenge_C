@@ -35,6 +35,8 @@ Station *hashmap_get(HashMap *map, const char *key);
 
 void hashmap_remove(HashMap *map, const char *key);
 
+void hashmap_free(HashMap *map);
+
 void hashmap_print(HashMap *map);
 
 
