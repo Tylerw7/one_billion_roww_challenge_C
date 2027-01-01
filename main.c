@@ -1,34 +1,40 @@
 #include <stdio.h>
 #include "includes/hashmap.h"
+#include <string.h>
+#include <stdlib.h>
 
 
 int main()
 {
-    Station user =
+    FILE *file = fopen("scripts/1brc/data/measurements.txt", "r");
+
+    if (file == NULL)
     {
-        .min = 10,
-        .max = 20,
-        .sum = 20,
-        .count = 1,
-    }; 
-
-    HashMap map;
-    hashmap_init(&map);
-    hashmap_set(&map,"Tyler", user);
-    hashmap_set(&map, "Precious", user);
-    hashmap_set(&map, "Henry", user);
-    hashmap_print(&map);
-    Station *item = hashmap_get(&map, "Tyler");
-
-    if (item != NULL) {
-    printf("Max: %d\n", item->max);
-    }
-    else {
-        printf("Key not found!\n");
+        perror("There was an error with the file");
+        return 1;
     }
 
-    hashmap_remove(&map, "Tyler");
-    hashmap_print(&map);
+    char buffer[256];
+    int count = 0;
+
+    while (count < 10 && fgets(buffer, sizeof(buffer), file) != NULL)
+    {
+        char *seperator = strchr(buffer, ';');
+
+        if (seperator == NULL)
+        continue;
+
+        *seperator = '\0';
+        
+        char *city = buffer;
+        double temperature = strtod(seperator + 1, NULL);
+        printf("City: %s , Temp: %.1f\n", city, temperature);
+
+        
+        count++;
+    }
+
+    fclose(file);
 
     return 0;
 }
