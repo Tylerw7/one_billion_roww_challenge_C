@@ -8,3 +8,93 @@ City: Dhanupra , Temp: 15.5
 City: Stuhr , Temp: -50.5
 City: Leme , Temp: 25.7
 City: Bang Kruai , Temp: 74.0
+City: Lowshān , Temp: -60.6
+City: Carlisle , Temp: -69.7
+City: Yolöten , Temp: -75.1
+City: Turaiyūr , Temp: 40.1
+City: Time , Temp: 54.3
+City: Ad Darbāsīyah , Temp: -25.4
+City: Santa Ignacia , Temp: -48.2
+City: Rāmpur Rajwa , Temp: 90.8
+City: Douarnenez , Temp: -80.8
+City: Maripād , Temp: -9.0
+City: Igarka , Temp: -79.0
+City: Daphne , Temp: 24.0
+City: Ivisan , Temp: -60.0
+City: Odienné , Temp: 33.8
+City: Hachīrūd , Temp: -40.1
+City: Marquette , Temp: 87.8
+City: Cabral , Temp: -50.5
+City: Tsitondroina , Temp: 13.3
+City: Bolobo , Temp: 56.7
+City: Guapimirim , Temp: 80.2
+City: Krishnapur , Temp: -17.5
+City: Iharan̈a , Temp: -10.0
+City: Webb City , Temp: -46.3
+City: Mérignac , Temp: 40.6
+City: Guledagudda , Temp: 43.9
+City: Campos , Temp: 0.2
+City: Trostyanets’ , Temp: -99.5
+City: Bamban , Temp: -68.1
+City: Juanacatlán , Temp: 11.3
+City: Lokomby , Temp: -43.3
+City: Bo‘ka , Temp: -5.8
+City: Dinuba , Temp: 77.6
+City: Sidi Allal Tazi , Temp: 77.6
+City: Kawadgaon , Temp: -38.1
+City: Albano Laziale , Temp: 1.9
+City: Cuernavaca , Temp: 65.4
+City: Tomas Oppus , Temp: -48.8
+City: Leeuwarden , Temp: 69.9
+City: Ende , Temp: -50.2
+City: Mashhad , Temp: 28.1
+City: Chennūr , Temp: 44.8
+City: Shankarpur Khawās , Temp: -47.2
+City: Varatanapalli , Temp: -73.6
+City: Semmarikulan , Temp: -0.1
+City: Amīnpur , Temp: -74.4
+City: Purwokerto , Temp: 89.7
+City: Chilkūru , Temp: 34.2
+City: Temuco , Temp: -43.2
+City: Montefiascone , Temp: -48.6
+City: Hrastnik , Temp: -91.8
+City: Canhotinho , Temp: -59.5
+City: Quincy-sous-Sénart , Temp: -8.0
+City: Magalang , Temp: 23.3
+City: Achhnera , Temp: -15.0
+City: Batabanó , Temp: -17.2
+City: Şile , Temp: -68.8
+City: Agadi , Temp: 36.0
+City: Bhagirathpur , Temp: 28.1
+City: Requínoa , Temp: -23.8
+City: Jhābua , Temp: -55.3
+City: Ewing , Temp: -80.8
+City: Seligenstadt , Temp: -94.0
+City: Wanaque , Temp: -26.8
+City: SeaTac , Temp: 39.3
+City: Porumāmilla , Temp: -91.6
+City: Bad Ischl , Temp: -89.8
+City: Orbetello , Temp: 2.4
+City: Arzgir , Temp: 18.3
+City: Kakuma , Temp: -17.3
+City: Ambatosoratra , Temp: 63.6
+City: Novocherkassk , Temp: 40.6
+City: Chikodi , Temp: -36.3
+City: Suohe , Temp: 74.3
+City: Vilhena , Temp: 7.4
+City: Carlton Colville , Temp: 22.8
+City: Timaru , Temp: -27.9
+City: Suai , Temp: 59.9
+City: Barahkurwa , Temp: -50.2
+City: Rundu , Temp: 41.6
+City: Ragay , Temp: 86.5
+City: Louga , Temp: 19.7
+City: El Reno , Temp: -2.7
+City: Bolobo , Temp: 12.5
+City: Amés , Temp: -76.4
+City: Diego Martin , Temp: -85.3
+City: Helensburgh , Temp: -92.8
+City: Pakxé , Temp: -42.1
+City: Upper Leacock , Temp: 88.1
+City: Qazvīn , Temp: 9.7
+City: Kronach , Temp: 33.6

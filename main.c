@@ -6,6 +6,11 @@
 
 int main()
 {
+    // HASH MAP
+    HashMap map;
+    hashmap_init(&map);
+
+
     FILE *file = fopen("scripts/1brc/data/measurements.txt", "r");
     FILE *output = fopen("test_output.txt", "w");
 
@@ -25,7 +30,12 @@ int main()
     char buffer[256];
     int count = 0;
 
-    while (count < 10 && fgets(buffer, sizeof(buffer), file) != NULL)
+    // int min;
+    // int max;
+    // int64_t sum;
+    // int64_t count;
+
+    while (count < 100 && fgets(buffer, sizeof(buffer), file) != NULL)
     {
         char *seperator = strchr(buffer, ';');
 
@@ -37,11 +47,12 @@ int main()
         char *city = buffer;
         double temperature = strtod(seperator + 1, NULL);
 
-        fprintf(output,"City: %s , Temp: %.1f\n", city, temperature);
 
         
         count++;
     }
+
+    
 
     fclose(file);
 
