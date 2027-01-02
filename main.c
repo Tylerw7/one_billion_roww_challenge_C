@@ -2,10 +2,16 @@
 #include "includes/hashmap.h"
 #include <string.h>
 #include <stdlib.h>
+#include <time.h>
+
+
 
 
 int main()
 {
+    // SET CLOCK
+    clock_t start = clock();
+
     // HASH MAP
     HashMap map;
     hashmap_init(&map);
@@ -28,14 +34,11 @@ int main()
     }
 
     char buffer[256];
-    int line_count = 0;
+    // int line_count = 0;
 
-    // int min;
-    // int max;
-    // int64_t sum;
-    // int64_t count;
+    
 
-    while (line_count < 100 && fgets(buffer, sizeof(buffer), file) != NULL)
+    while (fgets(buffer, sizeof(buffer), file) != NULL) // line_count < 100 &&   ----- for specific count
     {
         // After the ;
         char *seperator = strchr(buffer, ';');
@@ -77,7 +80,7 @@ int main()
         }
 
         
-        line_count++;
+        // line_count++;
     }
 
     // LOAD HASMAP VALUES INTO NEW TEXT FILE
@@ -107,6 +110,13 @@ int main()
 
     // FREE HASHMAP
     hashmap_free(&map);
+
+    // TIME TAKEN
+    clock_t end = clock();
+
+    double time_taken = (double)(end - start) / CLOCKS_PER_SEC;
+
+    printf("Execution time: %.3f seconds\n", time_taken);
 
     return 0;
 }
