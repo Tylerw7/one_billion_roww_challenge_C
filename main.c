@@ -23,7 +23,7 @@ int main()
     if (output == NULL)
     {
         perror("There was a problem openning test_output.txt");
-        fclose(output);
+        fclose(file);
         return 1;
     }
 
@@ -46,67 +46,67 @@ int main()
         *seperator = '\0';
         
         char *city = buffer;
-        int temperature = (int)(*seperator * 10);
+        int temperature = (int)(strtod(seperator + 1, NULL) * 10);
 
-        // Values for Station struc
-        int min = temperature;
-        int max = temperature;
-        int64_t sum = temperature;
-        int64_t count = 0;
+        
 
         // Grab the station
         Station *station = hashmap_get(&map, city);
 
-        // SET MIN
-        if (station != NULL && station->min > temperature)
-        {
-            min = temperature;
-        }
-        else
-        {
-            min = station->min;
-        }
-
-        // SET MAX
-        if (station != NULL && station->max < temperature)
-        {
-            max = temperature;
-        }
-        else
-        {
-            max = station->max;
-        }
-
-        // SET SUM
         if (station == NULL)
         {
-            sum = temperature;
-            count = 1;
+            Station station_data = {
+                .min = temperature,
+                .max = temperature,
+                .sum = temperature,
+                .count = 1,
+            };
+
+            hashmap_set(&map,city, station_data);
         }
         else
         {
-            sum = station->sum += temperature;
-            count = station->count++;
+            if (temperature < station->min)
+                station->min = temperature;
+
+            if (temperature > station->max)
+                station->max = temperature;
+
+            station->sum += temperature;
+            station->count++;
         }
-
-        // STATION DATA
-        Station station_data = {
-            .min = min,
-            .max = max,
-            .sum = sum,
-            .count = count,
-        };
-
-
-        hashmap_set(&map, city, station_data);
 
         
         line_count++;
     }
 
-    
+    // LOAD HASMAP VALUES INTO NEW TEXT FILE
+    for (int i = 0; i < SIZE; i++)
+    {
+        Node *current = map.buckets[i];
 
+        while (current != NULL)
+        {
+            Station station = current->value;
+
+            double min = station.min / 10.0;
+            double max = station.max / 10.0;
+            double avg = (double)station.sum / station.count / 10.0;
+
+            fprintf(output, "%s=%.1f/%.1f/%.1f\n", current->key,min,avg,max);
+
+            current = current->next;
+        }
+    }
+
+    
+    // CLOSE READ FILE
     fclose(file);
+    // CLOSE OUTPUT FILE
+    fclose(output);
+
+    // FREE HASHMAP
+    hashmap_free(&map);
 
     return 0;
 }
